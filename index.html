@@ -2040,6 +2040,144 @@
     .hero-orbit .os-l3,.hero-orbit .os-r3,.hero-orbit .os-l4,.hero-orbit .os-r4,
     .hero-orbit .os-top,.hero-orbit .os-bot,.hudstrip::after,.tokrow .tk-bar i{animation:none}
   }
+
+  /* ---------- VIEW TOGGLE : FORCED WIDTHS (FIT-ALL-APPS lock, 2026-12-29) ----------
+     The top-bar switcher FORCES a width and the whole app lives inside it:
+     Mobile ≈ a 430px phone column, Duo ≈ a 906px column — both centred,
+     full height — and Desktop is full width. Auto follows the real screen.
+     The flow column (top strip · pages · footer) is capped and centred, and
+     every fixed piece — the bottom bar, the sheets (the Brain chat sheet
+     included), the WATCH viewer — follows the same column, so nothing ever
+     escapes it. On a real phone the Mobile choice is native (no class), so
+     these rules only bite where a bigger screen emulates the smaller one. */
+  body.force-mobile .topstrip,body.force-mobile .pages,body.force-mobile footer{max-width:430px; margin-left:auto; margin-right:auto}
+  body.force-mobile .phonebar{left:50%; transform:translateX(-50%); width:min(430px,calc(100% - 16px))}
+  body.force-mobile .sheet{width:min(430px,100%)}
+  body.force-mobile #watchviewer{left:50%; right:auto; width:min(430px,100%); transform:translateX(-50%)}
+  body.force-mobile.chrome-off .phonebar{transform:translate(-50%,18px)}
+  body.force-duo{padding-right:clamp(8px,2vw,22px)}
+  body.force-duo .topstrip,body.force-duo .pages,body.force-duo footer{max-width:906px; margin-left:auto; margin-right:auto}
+  body.force-duo .phonebar{left:50%; transform:translateX(-50%); width:min(906px,calc(100% - 16px))}
+  body.force-duo .sheet{left:50%; width:min(906px,100%)}
+  body.force-duo #watchviewer{left:50%; right:auto; width:min(906px,100%); transform:translateX(-50%); padding-right:0}
+  body.force-duo.chrome-off .phonebar{transform:translate(-50%,18px)}
+
+  /* ---------- WIDE BLEND : Option B's ZOOM × Option A's TABS (≥1081px) ----------
+     Rodrigo's blend, wide screens only — phone widths keep the approved
+     layout untouched, and the forced Mobile / Duo columns keep theirs (their
+     class rules outrank the plain selectors below, and the twins at the end
+     hand their melt behaviour back). THE ZOOM: the Overview stage leaves
+     its 760px column and fills the screen edge to edge — no dark stripes —
+     and the sphere grows to ~57% of the screen height, the dominant centre,
+     with every stat, number and label scaled up around it. THE TABS: the
+     top pills spread across the full width, bigger; the bottom bar runs
+     the full width, bigger icons and labels. THE MELT: at this size the
+     chrome no longer collapses or grows anything — the tabs fade IN PLACE
+     (opacity only, resting boxes untouched), so nothing on the screen
+     moves, jumps or shifts; any touch brings them back for another 12 s. */
+  @media (min-width:1081px){
+    /* the stage fills the screen */
+    .ovgrid{grid-template-columns:minmax(0,1fr)}
+    .bigscreen{max-width:none; padding:clamp(10px,1.4vw,20px) clamp(14px,2vw,30px) clamp(14px,2vw,22px)}
+    body.force-desktop .bigscreen{max-width:none}
+    /* hero head, scaled with the stage */
+    .bs-head2 .bs-logo{height:54px}
+    .bs-head2 .livepill{font-size:14.5px; padding:7px 16px}
+    .bs-bell{width:52px; height:52px}
+    .bs-bell svg{width:26px; height:26px}
+    .bs-kicker{font-size:16px; margin-top:6px}
+    /* the sphere — HUGE, ~55% of the screen height, dead centre; the top
+       and bottom stats shed their note lines at this size (the side notes
+       stay — they live inside the ring's own span), so the whole ring,
+       ON DUTY and the MONEY IN chip land in the first screen together */
+    .hero-orbit{grid-template-columns:minmax(200px,1fr) auto minmax(200px,1fr); gap:10px 26px}
+    .ringbox{width:min(55vh,42vw,660px)}
+    .hero-orbit .daytile.os-top .note,.hero-orbit .daytile.os-bot .note{display:none}
+    /* every stat scales up with it */
+    .hero-orbit .daytile{max-width:260px; padding:8px 10px}
+    .hero-orbit .dt-ic{width:38px; height:38px; margin-bottom:4px}
+    .hero-orbit .dt-ic svg{width:20px; height:20px}
+    .hero-orbit .daytile .v{font-size:clamp(36px,3.4vw,48px)}
+    .hero-orbit .daytile.os-top .v,.hero-orbit .daytile.os-bot .v{font-size:clamp(32px,3vw,42px)}
+    .hero-orbit .daytile .k{font-size:14px; max-width:240px}
+    .hero-orbit .daytile .note{display:block; font-size:14.5px; max-width:230px}
+    .hero-orbit .tag{font-size:11px; padding:3px 9px}
+    .onduty{font-size:16px; letter-spacing:.26em; padding:9px 24px 9px 20px}
+    .onduty .dot{width:12px; height:12px}
+    .onduty-sub{font-size:13px}
+    body.force-desktop .hero-orbit .daytile{max-width:260px}
+    body.force-desktop .hero-orbit .dt-ic{width:38px; height:38px; margin-bottom:4px}
+    body.force-desktop .hero-orbit .dt-ic svg{width:20px; height:20px}
+    body.force-desktop .hero-orbit .daytile .v{font-size:clamp(36px,3.4vw,48px)}
+    body.force-desktop .hero-orbit .daytile .k{font-size:14px; max-width:240px}
+    body.force-desktop .hero-orbit .daytile .note{display:block; font-size:14.5px; max-width:230px}
+    body.force-desktop .hero-orbit .tag{font-size:11px; padding:3px 9px}
+    /* Money Core band, scaled */
+    .mc-head{font-size:13.5px}
+    .mc-cell{padding:16px 10px 14px}
+    .mc-cell .mc-ic{width:38px; height:38px; margin-bottom:5px}
+    .mc-cell .mc-ic svg{width:20px; height:20px}
+    .mc-cell .mc-v{font-size:clamp(30px,3vw,40px)}
+    .mc-cell .mc-k{font-size:13px}
+    .mc-cell .mc-n{display:block; font-size:13.5px}
+    /* Target Focus + NEEDS YOU + rows + feed, scaled */
+    .focus-tag{font-size:13.5px}
+    .pinbtn{font-size:15.5px; padding:8px 18px}
+    .focus-title{font-size:clamp(32px,3.4vw,44px)}
+    .focus-body{font-size:19px; max-width:680px}
+    .fact .fv{font-size:30px}
+    .ny-ic{width:48px; height:48px}
+    .ny-ic svg{width:25px; height:25px}
+    .ny-t{font-size:26px}
+    .ny-s{font-size:15.5px}
+    .ny-n{font-size:44px}
+    .bs-row .dt-ic{width:46px; height:46px}
+    .bs-row .dt-ic svg{width:24px; height:24px}
+    .bs-row .rk{font-size:15px}
+    .bs-row .rv{font-size:32px}
+    .bs-row .rvis,.dotsrow{width:150px}
+    .lf-line{font-size:18px}
+    .strip-cap{font-size:13.5px}
+    .count .ck{font-size:15px}
+    .count .cv{font-size:42px}
+    .count .cn{font-size:16px}
+    /* THE TABS — Option A : top pills spread the full width, bigger */
+    .brandlogo{height:48px}
+    .clock{font-size:clamp(24px,2.4vw,32px)}
+    .dateline{font-size:18px}
+    .mocktag{font-size:15px; padding:7px 16px}
+    .controls{flex:1 1 auto; justify-content:space-between; gap:10px 14px}
+    .seg button{padding:11px 26px; font-size:17.5px}
+    .iconbtn{padding:11px 24px; font-size:17.5px}
+    .iconbtn svg{width:22px; height:22px}
+    .bellbtn{padding:11px 15px}
+    .bellbtn svg{width:24px; height:24px}
+    /* the bottom bar runs the full width, bigger icons and labels */
+    .phonebar{
+      left:0; transform:none; width:100%; border-left:0; border-right:0; border-radius:18px 18px 0 0;
+      padding:10px 22px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    .pbtab{font-size:15px; min-height:56px; gap:4px}
+    .pbtab svg{width:29px; height:29px}
+    .pb-orb{width:58px; height:58px}
+    /* THE MELT — fade in place, zero layout shift: resting boxes, resting
+       padding, resting hero, resting ring; only the opacity goes */
+    body.chrome-off .topstrip{transform:none; max-height:var(--ts-h,260px); margin-bottom:6px}
+    body.chrome-off .phonebar{transform:none}
+    body.chrome-off{padding-bottom:calc(var(--barh,96px) + 14px)}
+    body.chrome-off .lanesdock{bottom:calc(var(--barh,96px) + 14px)}
+    body.chrome-off .hero-orbit{min-height:calc(100dvh - var(--chrome-top,118px) - var(--barh,96px) - var(--hero-head,64px) - var(--mc-h,150px) - 84px)}
+    body.chrome-off .ringbox{width:min(55vh,42vw,660px)}
+    body.force-desktop.chrome-off .ringbox{width:min(55vh,42vw,660px)}
+    /* the forced columns keep their own melt inside the column — the phone
+       collapse-and-grow for Mobile, the Duo's grown ring for Duo */
+    body.force-mobile.chrome-off .topstrip,body.force-duo.chrome-off .topstrip{transform:translateY(-8px); max-height:0; margin-bottom:0}
+    body.force-mobile.chrome-off,body.force-duo.chrome-off{padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    body.force-mobile.chrome-off .lanesdock,body.force-duo.chrome-off .lanesdock{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    body.force-mobile.chrome-off .hero-orbit,body.force-duo.chrome-off .hero-orbit{min-height:calc(100dvh - 30px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) - var(--hero-head,64px) - var(--mc-h,150px) - 6px)}
+    body.force-mobile.chrome-off .ringbox{width:100%}
+    body.force-duo.chrome-off .ringbox{width:min(356px,88vw,max(150px,calc(100dvh - 385px)))}
+  }
 </style>
 </head>
 <body>
@@ -5086,6 +5224,13 @@
      Rodrigo a moment later still brings the chrome straight back. */
   var meltSettle = false;
   function settleMelt(){
+    /* wide blend (≥1081px, auto/desktop): the melt is a pure fade — no
+       collapse, nothing to settle, and the page must not move either.
+       The forced Mobile / Duo columns keep the settle: their melt still
+       collapses the strip and grows the stage, exactly like the phone. */
+    if (window.innerWidth >= 1081
+      && !document.body.classList.contains('force-mobile')
+      && !document.body.classList.contains('force-duo')) return;
     var ovPage = document.getElementById('page-overview');
     if (!ovPage || ovPage.hidden || window.scrollY <= 0) return;
     meltSettle = true;
